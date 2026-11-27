@@ -414,7 +414,7 @@
     /* Modal */
     dialog {
       margin: auto;
-      max-width: 640px;
+      max-width: 680px;
       width: calc(100% - 32px);
       background: var(--bg-elevated);
       color: var(--text-primary);
@@ -431,14 +431,24 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      gap: 16px;
     }
 
     .modal-body {
       display: grid;
-      gap: 12px;
+      gap: 14px;
       font-size: 0.92rem;
       color: var(--text-secondary);
+      max-height: 70vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .modal-body h4 {
+      color: var(--text-primary);
+      font-size: 0.98rem;
+      margin-top: 4px;
     }
 
     @media (max-width: 860px) {
@@ -622,10 +632,10 @@
             <h3>Governance &amp; Transparency</h3>
             <p>
               All software titles and services operate under published privacy standards and clear terms of use,
-              with a dedicated support channel for inquiries and compliance requests.
+              with a direct support channel for inquiries and compliance requests.
             </p>
             <p>
-              Official correspondence: <strong>contact@olympeonx.com</strong>
+              Official correspondence: <strong>alattasalihasan@gmail.com</strong>
             </p>
           </div>
         </div>
@@ -640,7 +650,7 @@
             Reach out for partnerships, business inquiries, support, or verification questions.
           </p>
           <p style="color: var(--text-muted); margin-top: 16px; font-size: 0.9rem;">
-            Email: contact@olympeonx.com<br />
+            Email: alattasalihasan@gmail.com<br />
             Website: https://olympeonx.com
           </p>
         </div>
@@ -689,16 +699,44 @@
     const policies = {
       privacy: {
         title: "Privacy Policy",
-        paragraphs: [
-          "Olympeonx Interactive LLC respects user privacy and collects only information necessary to operate our games, software applications, and support channels.",
-          "We do not sell personal user data to third-party data brokers. For privacy inquiries or data requests, contact contact@olympeonx.com."
+        sections: [
+          {
+            heading: "1. Overview",
+            text: "Olympeonx Interactive LLC ('we', 'our', or 'us') respects your privacy and is committed to protecting information associated with your visit to olympeonx.com and your use of our games and software applications."
+          },
+          {
+            heading: "2. Information We May Collect",
+            text: "We may collect information you voluntarily provide when contacting us (such as your name, email address, and message content), as well as basic technical or diagnostic data needed to operate, secure, and improve our websites, games, and software services."
+          },
+          {
+            heading: "3. How Information Is Used",
+            text: "Information is used to respond to inquiries and support requests, maintain service stability and security, comply with legal obligations, and develop or improve our products. We do not sell personal data to third-party data brokers."
+          },
+          {
+            heading: "4. Data Retention & Contact",
+            text: "We retain information only as long as reasonably necessary for operational or legal purposes. To request access, correction, or deletion of information you shared with us, contact alattasalihasan@gmail.com."
+          }
         ]
       },
       terms: {
         title: "Terms of Service",
-        paragraphs: [
-          "By accessing olympeonx.com or using software and games published by Olympeonx Interactive LLC, you agree to use them lawfully and without interfering with service integrity.",
-          "All trademarks, logos, game assets, and software code remain the property of Olympeonx Interactive LLC or their respective owners."
+        sections: [
+          {
+            heading: "1. Acceptance of Terms",
+            text: "By accessing olympeonx.com or using games, tools, and digital services published by Olympeonx Interactive LLC, you agree to these Terms of Service and all applicable laws."
+          },
+          {
+            heading: "2. Intellectual Property",
+            text: "All software code, game mechanics, artwork, logos, trademarks, and brand assets displayed on this site or within our titles are the property of Olympeonx Interactive LLC or their respective licensors, protected under applicable intellectual property laws."
+          },
+          {
+            heading: "3. Acceptable Use & Availability",
+            text: "You agree not to misuse, disrupt, reverse-engineer where prohibited, or attempt unauthorized access to our services. Features and titles in development may change, update, or be discontinued without prior notice, and are provided on an 'as is' and 'as available' basis."
+          },
+          {
+            heading: "4. Governing Law & Contact",
+            text: "These terms are governed by the laws of the State of Wyoming, United States, without regard to conflict-of-law rules. For questions regarding these terms, contact alattasalihasan@gmail.com."
+          }
         ]
       }
     };
@@ -708,7 +746,9 @@
       if (!data) return;
       document.getElementById("policyTitle").textContent = data.title;
       const bodyEl = document.getElementById("policyContent");
-      bodyEl.innerHTML = data.paragraphs.map((p) => `<p>${p}</p>`).join("");
+      bodyEl.innerHTML = data.sections
+        .map((sec) => `<h4>${sec.heading}</h4><p>${sec.text}</p>`)
+        .join("");
       document.getElementById("policyDialog").showModal();
     }
 
@@ -720,8 +760,8 @@
       const subject = encodeURIComponent(`Inquiry from ${name} (${email})`);
       const body = encodeURIComponent(message);
       document.getElementById("formStatus").textContent =
-        "Opening your email client to send your message to contact@olympeonx.com...";
-      window.location.href = `mailto:contact@olympeonx.com?subject=${subject}&body=${body}`;
+        "Opening your email client to send your message to alattasalihasan@gmail.com...";
+      window.location.href = `mailto:alattasalihasan@gmail.com?subject=${subject}&body=${body}`;
     });
   </script>
 </body>
