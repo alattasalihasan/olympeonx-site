@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olympeonx Interactive LLC — Games &amp; Digital Software</title>
+  <meta
+    name="description"
+    content="Olympeonx Interactive LLC is a Wyoming limited liability company developing interactive simulation games and software applications."
+  />
+  <style>
+    :root {
+      --bg-primary: #070b14;
+      --bg-elevated: #0d1424;
+      --bg-card: #111a2e;
+      --text-primary: #f4f7fb;
+      --text-secondary: #a3b0c6;
+      --text-muted: #75849e;
+      --accent-blue: #2563eb;
+      --accent-cyan: #38bdf8;
+      --accent-gold: #eab308;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 11, 20, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0f1c38 0%, #090e1a 100%);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), #1d4ed8);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 72px;
+      border-bottom: 1px solid var(--border-subtle);
+      background:
+        radial-gradient(circle at 80% 15%, rgba(37, 99, 235, 0.16), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(234, 179, 8, 0.08), transparent 40%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3.15rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .hero-card-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .hero-card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-card p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .meta-list {
+      list-style: none;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 16px;
+      display: grid;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .meta-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meta-list span:first-child {
+      color: var(--text-muted);
+    }
+
+    .meta-list span:last-child {
+      color: var(--text-primary);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* Sections */
+    section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      max-width: 640px;
+      margin-bottom: 40px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      margin-top: 10px;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 26px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-cyan);
+      margin-bottom: 14px;
+    }
+
+    .badge-gold {
+      background: rgba(234, 179, 8, 0.14);
+      color: var(--accent-gold);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    /* Entity & Compliance */
+    .entity-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .entity-col h3 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    .entity-col p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    /* Contact */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    form {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+
+    .form-status {
+      font-size: 0.88rem;
+      color: var(--accent-cyan);
+      min-height: 22px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--text-primary);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* Modal */
+    dialog {
+      margin: auto;
+      max-width: 640px;
+      width: calc(100% - 32px);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    dialog::backdrop {
+      background: rgba(2, 6, 15, 0.75);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-body {
+      display: grid;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .grid-3,
+      .entity-box,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+            <circle cx="11" cy="14" r="6.5" stroke="#38bdf8" stroke-width="2.4" />
+            <circle cx="11" cy="14" r="2.2" fill="#eab308" />
+            <rect x="20" y="7.5" width="2.6" height="13" rx="1.3" fill="#f4f7fb" />
+          </svg>
+        </span>
+        <span class="brand-name">Olympeonx Interactive</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#products">Products</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#company">Company</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="btn btn-primary" href="#contact">Get in Touch</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Interactive Entertainment &amp; Software</div>
+          <h1>Building simulation games and practical digital tools.</h1>
+          <p>
+            Olympeonx Interactive LLC develops mobile simulation experiences, progression systems,
+            and focused software applications designed for clarity, performance, and long-term replayability.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products">Explore Projects</a>
+            <a class="btn btn-secondary" href="#company">Corporate Details</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Company Overview">
+          <div class="hero-card-label">Registered Entity</div>
+          <h2>Olympeonx Interactive LLC</h2>
+          <p>
+            Independent studio focused on original mobile game mechanics and digital productivity utilities.
+          </p>
+          <ul class="meta-list">
+            <li>
+              <span>Legal Structure</span>
+              <span>Limited Liability Company</span>
+            </li>
+            <li>
+              <span>Jurisdiction</span>
+              <span>Wyoming, United States</span>
+            </li>
+            <li>
+              <span>Primary Domain</span>
+              <span>olympeonx.com</span>
+            </li>
+            <li>
+              <span>Focus</span>
+              <span>Mobile Games &amp; Software</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="container">
+        <div class="section-header">
+          <h2>Featured Titles &amp; Software</h2>
+          <p>
+            Original interactive products in active development across mobile simulation and utility software.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge badge-gold">Mobile Simulation</span>
+            <h3>Life &amp; Business Tycoon</h3>
+            <p>
+              A vertical life-and-business simulation game featuring multi-era progression, skill trees,
+              career paths, and real estate management.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge">Utility Software</span>
+            <h3>Smart Card &amp; Data Tools</h3>
+            <p>
+              Lightweight mobile and web software utilities built to streamline structured data capture,
+              organization, and daily workflows.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge">Game Systems</span>
+            <h3>Economy &amp; Progression Design</h3>
+            <p>
+              Modular game economies, balanced progression loops, and scalable backend architecture engineered
+              for mobile devices.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <div class="container">
+        <div class="section-header">
+          <h2>How We Build</h2>
+          <p>
+            Lean engineering and structured product design from prototype to release.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Game Architecture</h3>
+            <p>
+              Clean gameplay state management, clear UI feedback, and responsive performance across iOS and Android.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Cloud &amp; Backend</h3>
+            <p>
+              Reliable cloud persistence, user profiles, and structured analytics to support live iteration.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Partner &amp; Platform Ready</h3>
+            <p>
+              Transparent business operations, clear policies, and direct communication with partners and platforms.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="company">
+      <div class="container">
+        <div class="section-header">
+          <h2>Company &amp; Compliance</h2>
+          <p>
+            Official business information for partners, app stores, payment providers, and financial institutions.
+          </p>
+        </div>
+
+        <div class="entity-box">
+          <div class="entity-col">
+            <h3>Business Profile</h3>
+            <p>
+              <strong>Olympeonx Interactive LLC</strong> is a legally formed limited liability company in the
+              State of Wyoming, United States.
+            </p>
+            <p>
+              Our core operations cover digital game development, interactive software publishing, and related
+              digital services.
+            </p>
+          </div>
+
+          <div class="entity-col">
+            <h3>Governance &amp; Transparency</h3>
+            <p>
+              All software titles and services operate under published privacy standards and clear terms of use,
+              with a dedicated support channel for inquiries and compliance requests.
+            </p>
+            <p>
+              Official correspondence: <strong>contact@olympeonx.com</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-wrap">
+        <div>
+          <h2>Contact Olympeonx Interactive</h2>
+          <p style="color: var(--text-secondary); margin-top: 12px;">
+            Reach out for partnerships, business inquiries, support, or verification questions.
+          </p>
+          <p style="color: var(--text-muted); margin-top: 16px; font-size: 0.9rem;">
+            Email: contact@olympeonx.com<br />
+            Website: https://olympeonx.com
+          </p>
+        </div>
+
+        <form id="contactForm">
+          <label>
+            Your Name
+            <input type="text" name="name" required placeholder="Full name" />
+          </label>
+          <label>
+            Email Address
+            <input type="email" name="email" required placeholder="you@example.com" />
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="4" required placeholder="How can we help?"></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Send Inquiry</button>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; <span id="year"></span> Olympeonx Interactive LLC. All rights reserved.</div>
+      <div class="footer-links">
+        <button class="link-btn" type="button" onclick="openPolicy('privacy')">Privacy Policy</button>
+        <button class="link-btn" type="button" onclick="openPolicy('terms')">Terms of Service</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="policyDialog">
+    <div class="modal-head">
+      <h3 id="policyTitle">Policy</h3>
+      <button class="btn btn-secondary" type="button" onclick="document.getElementById('policyDialog').close()">Close</button>
+    </div>
+    <div class="modal-body" id="policyContent"></div>
+  </dialog>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const policies = {
+      privacy: {
+        title: "Privacy Policy",
+        paragraphs: [
+          "Olympeonx Interactive LLC respects user privacy and collects only information necessary to operate our games, software applications, and support channels.",
+          "We do not sell personal user data to third-party data brokers. For privacy inquiries or data requests, contact contact@olympeonx.com."
+        ]
+      },
+      terms: {
+        title: "Terms of Service",
+        paragraphs: [
+          "By accessing olympeonx.com or using software and games published by Olympeonx Interactive LLC, you agree to use them lawfully and without interfering with service integrity.",
+          "All trademarks, logos, game assets, and software code remain the property of Olympeonx Interactive LLC or their respective owners."
+        ]
+      }
+    };
+
+    function openPolicy(type) {
+      const data = policies[type];
+      if (!data) return;
+      document.getElementById("policyTitle").textContent = data.title;
+      const bodyEl = document.getElementById("policyContent");
+      bodyEl.innerHTML = data.paragraphs.map((p) => `<p>${p}</p>`).join("");
+      document.getElementById("policyDialog").showModal();
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = this.name.value.trim();
+      const email = this.email.value.trim();
+      const message = this.message.value.trim();
+      const subject = encodeURIComponent(`Inquiry from ${name} (${email})`);
+      const body = encodeURIComponent(message);
+      document.getElementById("formStatus").textContent =
+        "Opening your email client to send your message to contact@olympeonx.com...";
+      window.location.href = `mailto:contact@olympeonx.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
